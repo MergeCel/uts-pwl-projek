@@ -1,0 +1,42 @@
+<!-- Wrapper Stats -->
+<div style="background:white; border:1px solid #e5e7eb; border-radius:12px; padding:20px; margin-bottom:24px;">
+  <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:24px;">
+    <div style="padding-right:24px;">
+      <p style="font-size:13px; color:#6b7280; margin-bottom:8px;">Total Mahasiswa</p>
+      <p style="font-size:28px; font-weight:700; color:#2563eb;">120</p>
+    </div>
+    <div style="border-left:1px solid #e5e7eb; padding-left:24px;">
+      <p style="font-size:13px; color:#6b7280; margin-bottom:8px;">Total Dosen</p>
+      <p style="font-size:28px; font-weight:700; color:#16a34a;">35</p>
+    </div>
+    <div style="border-left:1px solid #e5e7eb; padding-left:24px;">
+      <p style="font-size:13px; color:#6b7280; margin-bottom:8px;">Total Matkul</p>
+      <p style="font-size:28px; font-weight:700; color:#7c3aed;">50</p>
+    </div>
+  </div>
+</div>
+
+<!-- Tabel Data Mahasiswa -->
+<div style="background:white; border:1px solid #e5e7eb; border-radius:12px;">
+  <div style="padding:20px;">
+    <h2 style="font-size:15px; font-weight:600; color:#1f2937; margin-bottom:16px;">Data Mahasiswa</h2>
+    <table style="width:100%; font-size:14px; border-collapse:collapse; border:1px solid #e5e7eb;">
+      <thead>
+        <tr style="background:#f9fafb;">
+          <th style="text-align:center; padding:10px 16px; color:#6b7280; font-weight:600; border:1px solid #e5e7eb; width:25%;">No</th>
+          <th style="text-align:center; padding:10px 16px; color:#6b7280; font-weight:600; border:1px solid #e5e7eb; width:50%;">Nama</th>
+          <th style="text-align:center; padding:10px 16px; color:#6b7280; font-weight:600; border:1px solid #e5e7eb; width:25%;">NIM</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% mahasiswa.forEach((m, i) => { %>
+        <tr>
+          <td style="padding:12px 16px; color:#374151; border:1px solid #e5e7eb;"><%= i + 1 %></td>
+          <td style="padding:12px 16px; color:#374151; border:1px solid #e5e7eb;"><%= m.nama %></td>
+          <td style="padding:12px 16px; color:#374151; border:1px solid #e5e7eb;"><%= m.nim %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>

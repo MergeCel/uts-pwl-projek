@@ -1,0 +1,84 @@
+<div class="bg-white rounded-2xl shadow p-6">
+  <div class="flex justify-between items-center mb-6">
+    <div>
+      <h2 class="text-xl font-bold text-gray-800">Data Mahasiswa</h2>
+      <p class="text-sm text-gray-500">Daftar seluruh data mahasiswa</p>
+    </div>
+    <a href="/mahasiswa/create" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
+      + Tambah
+    </a>
+  </div>
+
+  <% if (success) { %>
+    <div class="bg-green-500 text-white px-4 py-3 rounded-lg mb-4">
+      <%= success %>
+    </div>
+  <% } %>
+
+  <% if (error) { %>
+    <div class="bg-red-500 text-white px-4 py-3 rounded-lg mb-4">
+      <%= error %>
+    </div>
+  <% } %>
+
+  <div class="overflow-x-auto">
+    <table class="w-full border-collapse overflow-hidden rounded-xl">
+      <thead>
+        <tr class="bg-gray-200 text-gray-700 text-sm">
+          <th class="p-3 text-center w-16">No</th>
+          <th class="p-3 text-left">Nama</th>
+          <th class="p-3 text-left">NIM</th>
+          <th class="p-3 text-center w-48">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (mahasiswa.length === 0) { %>
+          <tr>
+            <td colspan="4" class="p-4 text-center text-gray-500 bg-white border">
+              Data mahasiswa belum ada
+            </td>
+          </tr>
+        <% } %>
+        <% mahasiswa.forEach((mhs, index) => { %>
+          <tr class="bg-white border-b hover:bg-gray-50 transition">
+            <td class="p-3 text-center"><%= index + 1 %></td>
+            <td class="p-3"><%= mhs.nama %></td>
+            <td class="p-3"><%= mhs.nim %></td>
+            <td class="p-3">
+              <div class="flex justify-center gap-2">
+                <a href="/mahasiswa/edit/<%= mhs.id %>"
+                  class="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-2 rounded-lg text-sm">
+                  Edit
+                </a>
+                <button
+                  onclick="konfirmHapus('/mahasiswa/delete/<%= mhs.id %>')"
+                  class="bg-red-500 hover:bg-red-600 text-white px-3 py-2 rounded-lg text-sm">
+                  Hapus
+                </button>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  function konfirmHapus(url) {
+    Swal.fire({
+      icon: 'warning',
+      title: 'Yakin?',
+      text: 'Data akan dihapus permanen!',
+      showCancelButton: true,
+      confirmButtonColor: '#ef4444',
+      cancelButtonColor: '#6b7280',
+      confirmButtonText: 'Ya, hapus!',
+      cancelButtonText: 'Cancel'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        window.location.href = url;
+      }
+    });
+  }
+</script>
